@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: batch-config
+data:
+  terms.datasource.url: jdbc:mysql://mysql-terms-service:3306/termsdb?useSSL=false&allowPublicKeyRetrieval=true
+  terms.datasource.username: termsuser
+  consent.datasource.url: jdbc:mysql://mysql-consent-service:3306/consentdb?useSSL=false&allowPublicKeyRetrieval=true
+  consent.datasource.username: consentuser
+  job.repository.datasource.url: jdbc:mysql://mysql-job-repository-service:3306/batchdb?useSSL=false&allowPublicKeyRetrieval=true
+  job.repository.datasource.username: batchuser

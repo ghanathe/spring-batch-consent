@@ -1,0 +1,60 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: spring-batch-consent-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: spring-batch-consent
+        image: spring-batch-consent:latest
+        imagePullPolicy: Never
+        env:
+        - name: SPRING_BATCH_JOB_NAMES
+          value: consentJob
+        - name: TERMS_DATASOURCE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: batch-config
+              key: terms.datasource.url
+        - name: TERMS_DATASOURCE_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: batch-config
+              key: terms.datasource.username
+        - name: TERMS_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: batch-secrets
+              key: terms.datasource.password
+        - name: CONSENT_DATASOURCE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: batch-config
+              key: consent.datasource.url
+        - name: CONSENT_DATASOURCE_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: batch-config
+              key: consent.datasource.username
+        - name: CONSENT_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: batch-secrets
+              key: consent.datasource.password
+        - name: JOB_REPOSITORY_DATASOURCE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: batch-config
+              key: job.repository.datasource.url
+        - name: JOB_REPOSITORY_DATASOURCE_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              name: batch-config
+              key: job.repository.datasource.username
+        - name: JOB_REPOSITORY_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: batch-secrets
+              key: job.repository.datasource.password
+      restartPolicy: OnFailure

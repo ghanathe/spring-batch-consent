@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-consent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-consent
+  template:
+    metadata:
+      labels:
+        app: mysql-consent
+    spec:
+      containers:
+      - name: mysql
+        image: mysql:8
+        env:
+        - name: MYSQL_DATABASE
+          value: consentdb
+        - name: MYSQL_USER
+          value: consentuser
+        - name: MYSQL_PASSWORD
+          value: consent-pass
+        - name: MYSQL_ROOT_PASSWORD
+          value: root-pass
+        ports:
+        - containerPort: 3306
+        volumeMounts:
+        - name: init-sql
+          mountPath: /docker-entrypoint-initdb.d
+      volumes:
+      - name: init-sql
+        configMap:
+          name: consent-init-sql
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-consent-service
+spec:
+  selector:
+    app: mysql-consent
+  ports:
+  - port: 3306
+    targetPort: 3306
